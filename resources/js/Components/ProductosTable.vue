@@ -28,7 +28,15 @@ function mostrarTodos() {
     { preserveState: true, replace: true }
   )
 }
+
+function editar(id) {
+  router.get(`/productos/${id}/editar`)
+}
+
+
 </script>
+
+
 
 
 
@@ -68,7 +76,21 @@ function mostrarTodos() {
           <td>{{ p.modelo }}</td>
           <td>{{ p.escala }}</td>
           <td>{{ p.color }}</td>
-          <td>${{ p.precio_venta }}</td>
+          <td>${{ p.precio_venta }}
+
+
+          </td>
+
+        <button
+          class="bg-blue-600 text-white px-4 rounded"
+          @click="editar(p.id)"
+        >
+          Editar
+        </button>
+
+
+        
+
         </tr>
       </tbody>
     </table>

@@ -42,4 +42,33 @@ class ProductoController extends Controller
         return redirect()->route('dashboard')->with('success', 'Producto registrado correctamente');
         
     }
+
+//editar
+public function edit(Producto $producto)
+{
+    return Inertia::render('Productos/Edit', [
+        'producto' => $producto
+    ]);
+}
+
+
+public function update(Request $request, Producto $producto)
+{
+    $data = $request->validate([
+        'marca' => 'required|string',
+        'modelo' => 'required|string',
+        'escala' => 'required|string',
+        'color' => 'required|string',
+        'precio_venta' => 'required|numeric',
+    ]);
+
+    $producto->update($data);
+
+    return redirect()->route('dashboard');
+}
+
+
+
+
+
 }

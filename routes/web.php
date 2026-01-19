@@ -58,6 +58,15 @@ Route::middleware('auth')->group(function () {
     Route::post('/registro-producto', [ProductoController::class, 'store'])
         ->name('registro-producto.store');
 
+   // editar
+    Route::get('/productos/{producto}/editar', [ProductoController::class, 'edit'])
+        ->name('productos.edit');
+
+    Route::put('/productos/{producto}', [ProductoController::class, 'update'])
+        ->name('productos.update');
+
+
+
 });
 
 require __DIR__.'/auth.php';
